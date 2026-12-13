@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dreamldx — 自我介绍</title>
+<meta name="description" content="dreamldx：C++ 图像生成、Krita 插件、LLM Agent 与嵌入式项目。">
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --ink: #171a21; --muted: #5c6370;
+    --line: #dde0e7; --accent: #2f5bea;
+    --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1116; --card: #171a21; --ink: #e8eaf0; --muted: #9aa2b1; --line: #282d38; --accent: #7b9bff; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 14px; }
+  button {
+    font: inherit; color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer;
+  }
+
+  header { padding: 72px 0 40px; }
+  h1 { font: 700 clamp(40px, 9vw, 68px)/1.1 var(--mono); letter-spacing: -0.03em; margin: 0 0 16px; overflow-wrap: anywhere; }
+  .lead { font-size: 20px; max-width: 34em; margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; font-family: var(--mono); font-size: 14px; }
+
+  h2 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 48px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px; padding: 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+  }
+  a.card:hover { border-color: var(--accent); text-decoration: none; }
+  .card h3 { margin: 0; font: 600 16px var(--mono); color: var(--accent); overflow-wrap: anywhere; }
+  .card p { margin: 0; flex: 1; font-size: 15px; }
+  .tag { font: 12px var(--mono); color: var(--muted); }
+  .featured { grid-column: 1 / -1; }
+
+  footer { margin-top: 64px; font-size: 13px; color: var(--muted); }
+
+  html[lang="zh-CN"] [data-l="en"], html[lang="en"] [data-l="zh"] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <span>~/dreamldx</span>
+    <button type="button" id="lang">English</button>
+  </nav>
+
+  <header>
+    <h1>dreamldx</h1>
+    <p class="lead" data-l="zh">你好。我喜欢自己动手把东西从底层搭起来：图像生成、绘画软件插件、会调用工具的 AI Agent，还有跑在开发板上的固件和界面。</p>
+    <p class="lead" data-l="en">Hi. I like building things from the ground up: image generation, painting-app plugins, tool-using AI agents, and firmware and UIs that run on dev boards.</p>
+    <div class="links">
+      <a href="https://github.com/dreamldx">GitHub ↗</a>
+      <a href="https://dreamldx.github.io/"><span data-l="zh">我的博客 ↗</span><span data-l="en">Blog ↗</span></a>
+      <a href="https://dreamldx.github.io/ComfyStudy/"><span data-l="zh">ComfyStudy 中文教程 ↗</span><span data-l="en">ComfyStudy tutorial (Chinese) ↗</span></a>
+    </div>
+  </header>
+
+  <h2><span data-l="zh">AI 与图像生成</span><span data-l="en">AI &amp; image generation</span></h2>
+  <div class="grid">
+    <a class="card featured" href="https://github.com/dreamldx/ComfyStudy">
+      <h3>ComfyStudy</h3>
+      <p data-l="zh">用 C++ 从零实现 ComfyUI 式的图像生成系统：LLM 通过 Tool Calling 驱动节点组装流程，在 Discord 里对话出图。节点与推理自己实现，附逐章中文教程。</p>
+      <p data-l="en">A ComfyUI-style image generation system written from scratch in C++. An LLM drives the nodes through tool calling and you chat with it on Discord. Ships with a chapter-by-chapter tutorial.</p>
+      <span class="tag">C++ · libtorch · ggml · ONNX Runtime · OpenCV</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/conic">
+      <h3>conic</h3>
+      <p data-l="zh">小型可插拔 Agent 引擎，把 LLM 接到 Discord 机器人上，可使用命令行、文件和网页搜索等工具。</p>
+      <p data-l="en">A small, pluggable agentic engine connecting an LLM to a Discord bot with shell, file and web tools.</p>
+      <span class="tag">Python · OpenRouter · DuckDB</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/skills">
+      <h3>skills</h3>
+      <p data-l="zh">我自己用的 Agent 技能集，可用 <code>npx skills</code> 安装。</p>
+      <p data-l="en">My personal agent skills, installable with <code>npx skills</code>.</p>
+      <span class="tag">Python · Agent Skills</span>
+    </a>
+  </div>
+
+  <h2><span data-l="zh">Krita 插件</span><span data-l="en">Krita plugins</span></h2>
+  <div class="grid">
+    <a class="card featured" href="https://github.com/dreamldx/KritaAI">
+      <h3>KritaAI</h3>
+      <p data-l="zh">Krita 里的 AI 对话面板：模型可以读取画布、编辑图层和选区、放大降噪，每一步改动都可以撤销。</p>
+      <p data-l="en">An AI chat docker for Krita. The model can read the canvas, edit layers and selections, and upscale or denoise. Every change is an undo step.</p>
+      <span class="tag">C++ · Qt</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/KirtaCommonRegistry">
+      <h3>CommonRegistry</h3>
+      <p data-l="zh">进程级对象注册表，让插件之间按类别和名称互相查找。</p>
+      <p data-l="en">A process-wide registry that lets plugins find each other's objects by kind and name.</p>
+      <span class="tag">C++ · Qt5</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/KirtaToolDivider">
+      <h3>ToolDivider</h3>
+      <p data-l="zh">在工具栏之间画一条分隔线。</p>
+      <p data-l="en">Draws a divider line between toolbars.</p>
+      <span class="tag">Python</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/KritaHideWelcomePanels">
+      <h3>HideWelcomePanels</h3>
+      <p data-l="zh">无闪烁地隐藏欢迎页的 Start 和 News 栏。</p>
+      <p data-l="en">Hides the welcome page's Start and News columns without flicker.</p>
+      <span class="tag">Python</span>
+    </a>
+  </div>
+
+  <h2><span data-l="zh">嵌入式与硬件</span><span data-l="en">Embedded &amp; hardware</span></h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/dreamldx/mikrobus_stm32g4">
+      <h3>mikrobus_stm32g4</h3>
+      <p data-l="zh">STM32G474 上只依赖 CMSIS（不用 HAL）的裸机固件框架，驱动 MikroBUS 扩展板。</p>
+      <p data-l="en">A CMSIS-only, no-HAL bare-metal framework for the STM32G474, driving MikroBUS add-on boards.</p>
+      <span class="tag">C · STM32</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/Coney">
+      <h3>Coney</h3>
+      <p data-l="zh">树莓派 Zero 2 W 小屏幕上的 LVGL 界面。</p>
+      <p data-l="en">An LVGL UI for a small display on the Raspberry Pi Zero 2 W.</p>
+      <span class="tag">C · LVGL · SPI</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/aux">
+      <h3>aux</h3>
+      <p data-l="zh">在树莓派 4 的 HDMI 副屏上下一场黑客帝国数字雨。</p>
+      <p data-l="en">Matrix digital rain on a Raspberry Pi 4's secondary HDMI display.</p>
+      <span class="tag">C · Python · DRM/KMS</span>
+    </a>
+  </div>
+
+  <h2><span data-l="zh">其他</span><span data-l="en">More</span></h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/dreamldx/raindrop_sync">
+      <h3>raindrop_sync</h3>
+      <p data-l="zh">同步 Chrome 书签与 raindrop.io 的浏览器扩展。</p>
+      <p data-l="en">A browser extension that syncs Chrome bookmarks with raindrop.io.</p>
+      <span class="tag">JavaScript · Manifest V3</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/GridNoiseMaker">
+      <h3>GridNoiseMaker</h3>
+      <p data-l="zh">跨平台 Dear ImGui 应用的试验场。</p>
+      <p data-l="en">A playground for cross-platform Dear ImGui apps.</p>
+      <span class="tag">C++ · ImGui · Vulkan / Metal</span>
+    </a>
+    <a class="card" href="https://github.com/dreamldx/RustyGameEngine">
+      <h3>RustyGameEngine</h3>
+      <p data-l="zh">用 Rust 写的游戏引擎项目。</p>
+      <p data-l="en">A game engine project in Rust.</p>
+      <span class="tag">Rust</span>
+    </a>
+  </div>
+
+  <footer>
+    <span data-l="zh">想交流某个项目，欢迎到对应仓库提 Issue。</span>
+    <span data-l="en">Questions about a project? Open an issue on its repository.</span>
+  </footer>
+</main>
+<script>
+  const button = document.getElementById('lang');
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'dreamldx — About me' : 'dreamldx — 自我介绍';
+    button.textContent = lang === 'en' ? '中文' : 'English';
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch {}
+  setLang(saved || (navigator.language.startsWith('zh') ? 'zh-CN' : 'en'));
+  button.addEventListener('click', () => {
+    const next = document.documentElement.lang === 'en' ? 'zh-CN' : 'en';
+    setLang(next);
+    try { localStorage.setItem('lang', next); } catch {}
+  });
+</script>
+</body>
+</html>
